@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600&family=ZCOOL+XiaoWei&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Instrument Serif", serif;
+  --font-body: Barlow, sans-serif;
+}
+
+/* =============================================
+   深色主题（默认）
+   ============================================= */
+:root {
+  --th-bg:           #0d0b08;
+  --th-sidebar:      #080604;
+  --th-text:         #f0e6cf;
+  --th-text2:        rgba(240, 230, 207, 0.62);
+  --th-text3:        rgba(240, 230, 207, 0.32);
+  --th-gold:         #c9a96e;
+  --th-gold-dim:     rgba(201, 169, 110, 0.12);
+  --th-border:       rgba(201, 169, 110, 0.22);
+  --th-border-s:     rgba(201, 169, 110, 0.46);
+  --th-surface:      rgba(201, 169, 110, 0.05);
+  --th-surface-h:    rgba(201, 169, 110, 0.11);
+  --th-bubble-u-bg:  rgba(201, 169, 110, 0.1);
+  --th-bubble-u-bd:  rgba(201, 169, 110, 0.28);
+  --th-bubble-a-bg:  rgba(13, 11, 8, 0.74);
+  --th-bubble-a-bd:  rgba(201, 169, 110, 0.14);
+  --th-input-bg:     rgba(201, 169, 110, 0.04);
+  --th-input-bd:     rgba(201, 169, 110, 0.25);
+  --th-btn-bg:       #c9a96e;
+  --th-btn-text:     #0d0b08;
+  --th-divider:      rgba(201, 169, 110, 0.12);
+  /* 背景图 */
+  --th-bg-img-opacity: 0.65;
+  --th-bg-overlay:   rgba(13, 11, 8, 0.38);
+  /* 字体 */
+  --font-brush:  "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-serif:  "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-display:"ZCOOL XiaoWei", "Noto Serif SC", serif;
+}
+
+/* =============================================
+   浅色主题（宣纸·水墨）
+   ============================================= */
+[data-theme="light"] {
+  --th-bg:           #f5ead6;
+  --th-sidebar:      #ede3c8;
+  --th-text:         #2c1810;
+  --th-text2:        rgba(44, 24, 16, 0.65);
+  --th-text3:        rgba(44, 24, 16, 0.38);
+  --th-gold:         #8b5e2d;
+  --th-gold-dim:     rgba(139, 94, 45, 0.1);
+  --th-border:       rgba(44, 24, 16, 0.16);
+  --th-border-s:     rgba(44, 24, 16, 0.32);
+  --th-surface:      rgba(44, 24, 16, 0.04);
+  --th-surface-h:    rgba(44, 24, 16, 0.08);
+  --th-bubble-u-bg:  rgba(44, 24, 16, 0.07);
+  --th-bubble-u-bd:  rgba(44, 24, 16, 0.2);
+  --th-bubble-a-bg:  rgba(245, 234, 214, 0.92);
+  --th-bubble-a-bd:  rgba(44, 24, 16, 0.12);
+  --th-input-bg:     rgba(44, 24, 16, 0.03);
+  --th-input-bd:     rgba(44, 24, 16, 0.2);
+  --th-btn-bg:       #8b5e2d;
+  --th-btn-text:     #f5ead6;
+  --th-divider:      rgba(44, 24, 16, 0.1);
+  --th-bg-img-opacity: 0.28;
+  --th-bg-overlay:   rgba(245, 234, 214, 0.62);
+}
+
+/* =============================================
+   基础重置
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--th-bg);
+  color: var(--th-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--th-border-s);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--th-gold); }
+
+/* =============================================
+   动画
+   ============================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.3s ease-out forwards; }
+.message-enter       { animation: fadeInUp 0.3s ease-out; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* =============================================
+   Landing page — Liquid Glass utilities
+   ============================================= */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: none;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass-strong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
